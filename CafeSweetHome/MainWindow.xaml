@@ -4,89 +4,103 @@
         Title="Café SweetHome – Bestellsystem"
         Width="800" Height="650"
         WindowStartupLocation="CenterScreen"
-        Background="#FFF8F1E9">
+        Background="Beige">
 
-    <!-- Aufgabe 2: DockPanel – Überschrift oben, Schaltflächen unten -->
+    <!-- Einheitliches Aussehen für alle Steuerelemente -->
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Margin" Value="5,0,20,0"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="5,0,20,0"/>
+        </Style>
+    </Window.Resources>
+
+
+    <!-- ========== DOCKPANEL ========== -->
     <DockPanel Margin="15">
 
-        <!-- Überschrift (oben) -->
-        <Border DockPanel.Dock="Top" Background="#FF5D4037" CornerRadius="8"
-                Padding="10" Margin="0,0,0,15">
-            <StackPanel HorizontalAlignment="Center">
-                <TextBlock Text="☕ Café SweetHome" FontSize="26" FontWeight="Bold"
-                           Foreground="White" HorizontalAlignment="Center"/>
-                <TextBlock Text="Digitale Bestellverwaltung" FontSize="12"
-                           Foreground="#FFEFE3D9" HorizontalAlignment="Center"/>
-            </StackPanel>
+        <!-- ===== OBEN: Überschrift ===== -->
+        <Border DockPanel.Dock="Top" Background="SaddleBrown" CornerRadius="8" Padding="10">
+            <TextBlock Text="☕ Café SweetHome"
+                       FontSize="26" FontWeight="Bold"
+                       Foreground="White" HorizontalAlignment="Center"/>
         </Border>
 
-        <!-- Schaltflächen (unten) – WrapPanel ordnet sie nebeneinander an -->
-        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,15,0,0">
-            <Button x:Name="btnBerechnen" Content="Berechnen" Width="150" Height="32"
-                    Margin="5" Background="#FF3E2723" Foreground="White"
-                    Click="btnBerechnen_Click"/>
-            <Button x:Name="btnZuruecksetzen" Content="Zurücksetzen" Width="150" Height="32"
-                    Margin="5" Click="btnZuruecksetzen_Click"/>
-            <Button x:Name="btnBeenden" Content="Beenden" Width="150" Height="32"
-                    Margin="5" Click="btnBeenden_Click"/>
+
+        <!-- ===== UNTEN: Schaltflächen (WRAPPANEL) ===== -->
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center">
+            <Button x:Name="btnBerechnen"     Content="Berechnen"    Click="btnBerechnen_Click"/>
+            <Button x:Name="btnZuruecksetzen" Content="Zurücksetzen" Click="btnZuruecksetzen_Click"/>
+            <Button x:Name="btnBeenden"       Content="Beenden"      Click="btnBeenden_Click"/>
         </WrapPanel>
 
-        <!-- Aufgabe 2: Grid – Hauptbereich in Zeilen und Spalten -->
-        <Grid>
+
+        <!-- ===== MITTE: Hauptbereich (GRID) ===== -->
+        <Grid Margin="0,10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="20"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>   <!-- Spalte 0: Eingaben -->
+                <ColumnDefinition Width="*"/>   <!-- Spalte 1: Ausgabe  -->
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>  <!-- Zeile 0: Überschrift Ausgabe -->
+                <RowDefinition Height="*"/>     <!-- Zeile 1: Inhalt              -->
             </Grid.RowDefinitions>
 
-            <!-- Linke Spalte: StackPanel – Steuerelemente untereinander -->
-            <StackPanel Grid.Row="0" Grid.Column="0" Grid.RowSpan="2">
+
+            <!-- ===== LINKS: Eingaben untereinander (STACKPANEL) ===== -->
+            <StackPanel Grid.Column="0" Grid.RowSpan="2" Margin="0,0,15,0">
 
                 <!-- 3.1 Kundendaten -->
-                <Label Content="Kundenname" Padding="0,0,0,3"/>
-                <TextBox x:Name="tbName" Height="26" Padding="3" Margin="0,0,0,10"/>
+                <Label Content="Kundenname"/>
+                <TextBox x:Name="tbName" Height="25"/>
 
-                <Label Content="Bestelldatum" Padding="0,0,0,3"/>
-                <DatePicker x:Name="dpDatum" Margin="0,0,0,10"/>
+                <Label Content="Bestelldatum"/>
+                <DatePicker x:Name="dpDatum"/>
 
                 <!-- 3.2 Getränkeauswahl -->
-                <Label Content="Getränkeauswahl" Padding="0,0,0,3"/>
-                <ComboBox x:Name="cbGetraenk" Height="26" Margin="0,0,0,10" SelectedIndex="0">
-                    <ComboBoxItem Content="Kaffee – 2,50 €" Tag="Kaffee"/>
-                    <ComboBoxItem Content="Cappuccino – 3,50 €" Tag="Cappuccino"/>
-                    <ComboBoxItem Content="Latte Macchiato – 4,00 €" Tag="Latte Macchiato"/>
+                <Label Content="Getränk"/>
+                <ComboBox x:Name="cbGetraenk" Height="25" SelectedIndex="0">
+                    <ComboBoxItem Content="Kaffee"/>
+                    <ComboBoxItem Content="Cappuccino"/>
+                    <ComboBoxItem Content="Latte Macchiato"/>
                 </ComboBox>
 
-                <!-- 3.3 Getränkegröße (gleiche GroupName => nur eine Auswahl möglich) -->
-                <Label Content="Getränkegröße" Padding="0,0,0,3"/>
-                <WrapPanel Margin="0,0,0,10">
-                    <RadioButton x:Name="rbNormal" Content="Normal" GroupName="Groesse"
-                                 IsChecked="True" Margin="0,0,20,0"/>
-                    <RadioButton x:Name="rbGross" Content="Groß (+ 1,00 €)" GroupName="Groesse"/>
+                <!-- 3.3 Getränkegröße -->
+                <Label Content="Größe"/>
+                <WrapPanel>
+                    <RadioButton x:Name="rbNormal" Content="Normal"          GroupName="Groesse" IsChecked="True"/>
+                    <RadioButton x:Name="rbGross"  Content="Groß (+ 1,00 €)" GroupName="Groesse"/>
                 </WrapPanel>
 
-                <!-- 3.4 Zusätzliche Produkte – WrapPanel ordnet sie nebeneinander an -->
-                <Label Content="Zusätzliche Produkte" Padding="0,0,0,3"/>
+                <!-- 3.4 Zusätzliche Produkte -->
+                <Label Content="Zusätzliche Produkte"/>
                 <WrapPanel>
-                    <CheckBox x:Name="chkMuffin" Content="Muffin (+ 2,50 €)" Margin="0,0,20,5"/>
-                    <CheckBox x:Name="chkCookie" Content="Cookie (+ 1,50 €)" Margin="0,0,20,5"/>
+                    <CheckBox x:Name="chkMuffin" Content="Muffin (+ 2,50 €)"/>
+                    <CheckBox x:Name="chkCookie" Content="Cookie (+ 1,50 €)"/>
                 </WrapPanel>
+
             </StackPanel>
 
-            <!-- Rechte Spalte: 3.5 Ausgabebereich -->
-            <Label Grid.Row="0" Grid.Column="2" Content="Bestellübersicht"
-                   FontWeight="Bold" Padding="0,0,0,3"/>
-            <TextBox x:Name="tbAusgabe" Grid.Row="1" Grid.Column="2"
+
+            <!-- ===== RECHTS: 3.5 Bestellübersicht ===== -->
+            <Label   Grid.Column="1" Grid.Row="0" Content="Bestellübersicht"/>
+            <TextBox Grid.Column="1" Grid.Row="1"
+                     x:Name="tbAusgabe"
                      IsReadOnly="True"
-                     TextWrapping="Wrap"
                      AcceptsReturn="True"
-                     VerticalScrollBarVisibility="Auto"
-                     Padding="5" Background="White"
-                     FontFamily="Consolas" FontSize="13"/>
+                     TextWrapping="Wrap"
+                     FontSize="14" Padding="5"/>
         </Grid>
+
     </DockPanel>
 </Window>
