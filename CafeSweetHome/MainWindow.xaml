@@ -1,0 +1,92 @@
+<Window x:Class="CafeSweetHome.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Café SweetHome – Bestellsystem"
+        Width="800" Height="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF8F1E9">
+
+    <!-- Aufgabe 2: DockPanel – Überschrift oben, Schaltflächen unten -->
+    <DockPanel Margin="15">
+
+        <!-- Überschrift (oben) -->
+        <Border DockPanel.Dock="Top" Background="#FF5D4037" CornerRadius="8"
+                Padding="10" Margin="0,0,0,15">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="☕ Café SweetHome" FontSize="26" FontWeight="Bold"
+                           Foreground="White" HorizontalAlignment="Center"/>
+                <TextBlock Text="Digitale Bestellverwaltung" FontSize="12"
+                           Foreground="#FFEFE3D9" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Schaltflächen (unten) – WrapPanel ordnet sie nebeneinander an -->
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button x:Name="btnBerechnen" Content="Berechnen" Width="150" Height="32"
+                    Margin="5" Background="#FF3E2723" Foreground="White"
+                    Click="btnBerechnen_Click"/>
+            <Button x:Name="btnZuruecksetzen" Content="Zurücksetzen" Width="150" Height="32"
+                    Margin="5" Click="btnZuruecksetzen_Click"/>
+            <Button x:Name="btnBeenden" Content="Beenden" Width="150" Height="32"
+                    Margin="5" Click="btnBeenden_Click"/>
+        </WrapPanel>
+
+        <!-- Aufgabe 2: Grid – Hauptbereich in Zeilen und Spalten -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Linke Spalte: StackPanel – Steuerelemente untereinander -->
+            <StackPanel Grid.Row="0" Grid.Column="0" Grid.RowSpan="2">
+
+                <!-- 3.1 Kundendaten -->
+                <Label Content="Kundenname" Padding="0,0,0,3"/>
+                <TextBox x:Name="tbName" Height="26" Padding="3" Margin="0,0,0,10"/>
+
+                <Label Content="Bestelldatum" Padding="0,0,0,3"/>
+                <DatePicker x:Name="dpDatum" Margin="0,0,0,10"/>
+
+                <!-- 3.2 Getränkeauswahl -->
+                <Label Content="Getränkeauswahl" Padding="0,0,0,3"/>
+                <ComboBox x:Name="cbGetraenk" Height="26" Margin="0,0,0,10" SelectedIndex="0">
+                    <ComboBoxItem Content="Kaffee – 2,50 €" Tag="Kaffee"/>
+                    <ComboBoxItem Content="Cappuccino – 3,50 €" Tag="Cappuccino"/>
+                    <ComboBoxItem Content="Latte Macchiato – 4,00 €" Tag="Latte Macchiato"/>
+                </ComboBox>
+
+                <!-- 3.3 Getränkegröße (gleiche GroupName => nur eine Auswahl möglich) -->
+                <Label Content="Getränkegröße" Padding="0,0,0,3"/>
+                <WrapPanel Margin="0,0,0,10">
+                    <RadioButton x:Name="rbNormal" Content="Normal" GroupName="Groesse"
+                                 IsChecked="True" Margin="0,0,20,0"/>
+                    <RadioButton x:Name="rbGross" Content="Groß (+ 1,00 €)" GroupName="Groesse"/>
+                </WrapPanel>
+
+                <!-- 3.4 Zusätzliche Produkte – WrapPanel ordnet sie nebeneinander an -->
+                <Label Content="Zusätzliche Produkte" Padding="0,0,0,3"/>
+                <WrapPanel>
+                    <CheckBox x:Name="chkMuffin" Content="Muffin (+ 2,50 €)" Margin="0,0,20,5"/>
+                    <CheckBox x:Name="chkCookie" Content="Cookie (+ 1,50 €)" Margin="0,0,20,5"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- Rechte Spalte: 3.5 Ausgabebereich -->
+            <Label Grid.Row="0" Grid.Column="2" Content="Bestellübersicht"
+                   FontWeight="Bold" Padding="0,0,0,3"/>
+            <TextBox x:Name="tbAusgabe" Grid.Row="1" Grid.Column="2"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="5" Background="White"
+                     FontFamily="Consolas" FontSize="13"/>
+        </Grid>
+    </DockPanel>
+</Window>
